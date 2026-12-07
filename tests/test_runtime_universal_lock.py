@@ -68,6 +68,10 @@ class UniversalLockTests(unittest.TestCase):
     def test_cygwin_does_not_select_uvloop(self):
         self.assertNotIn("uvloop", selected("cygwin"))
 
+    def test_darwin_cpython_keeps_uvloop_and_pypy_excludes_it(self):
+        self.assertEqual('uvloop' in selected('darwin'), HAS_UVLOOP)
+        self.assertNotIn('uvloop', selected('darwin', implementation='PyPy'))
+
     def test_linux_keeps_intended_uvloop_dependency(self):
         self.assertEqual("uvloop" in selected("linux"), HAS_UVLOOP)
 
