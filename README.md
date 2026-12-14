@@ -15,6 +15,10 @@
 
 Measured quantization evidence for the SZL stack — quality vs precision, admitted only from verifiable runs.
 
+## Scope and data boundary
+
+Quant Curve covers measured quantization evidence for the SZL stack: quality-vs-precision curves and throughput numbers traceable to reviewed run receipts. Unmeasured or unverifiable data stays absent. Clinical and data-use scope is UNKNOWN; the excerpt does not establish a non-clinical, synthetic-only, no PHI, or no patient data boundary.
+
 ## What this is
 
 The honest companion to quantization claims: quality-vs-precision curves and throughput numbers may be published only when they are traceable to reviewed run receipts. Unmeasured or unverifiable data stays absent rather than being rendered as measured evidence.
@@ -39,6 +43,14 @@ The honest companion to quantization claims: quality-vs-precision curves and thr
 ## Install
 
 Python 3.11 to 3.14. The `quant_curve` library has no third-party dependencies.
+
+## What this is NOT
+
+- It is not a source of published measurements today: `receipts/` contains only the BLOCKED genesis receipt, and the committed chain exports zero measured rows.
+- It is not a way to publish fixtures, projections, or BLOCKED genesis records as benchmark rows; the usage numbers are illustrative fixtures, not model measurements.
+- It is not standalone proof of receipt integrity: the chain is unsigned, and tamper evidence requires a head hash recorded elsewhere.
+- It is not a display of unverifiable runs: they appear as absent, and export errors write nothing.
+- It is not a cross-configuration promotion comparison: candidates are compared only with points sharing the same weights revision and quality metric.
 
 ```bash
 python -m pip install -e '.[test]'   # library + test tools (pytest, httpx2, fastapi)
